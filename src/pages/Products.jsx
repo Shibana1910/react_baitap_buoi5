@@ -1,3 +1,13 @@
+import {
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+  Paper,
+  Typography,
+} from "@mui/material";
+
 const Products = () => {
   const products = [
     { id: 1, name: "Laptop Dell", price: 1500 },
@@ -8,27 +18,31 @@ const Products = () => {
   ];
 
   return (
-    <div className="card">
-      <h2>Quản lý sản phẩm</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Tên sản phẩm</th>
-            <th>Giá</th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map(p => (
-            <tr key={p.id}>
-              <td>{p.id}</td>
-              <td>{p.name}</td>
-              <td>${p.price}</td>
-            </tr>
+    <Paper sx={{ p: 3 }}>
+      <Typography variant="h6" mb={2}>
+        Quản lý sản phẩm
+      </Typography>
+
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>ID</TableCell>
+            <TableCell>Tên sản phẩm</TableCell>
+            <TableCell>Giá</TableCell>
+          </TableRow>
+        </TableHead>
+
+        <TableBody>
+          {products.map((p) => (
+            <TableRow key={p.id}>
+              <TableCell>{p.id}</TableCell>
+              <TableCell>{p.name}</TableCell>
+              <TableCell>${p.price}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
+    </Paper>
   );
 };
 

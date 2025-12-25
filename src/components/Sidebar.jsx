@@ -1,12 +1,39 @@
-import { Link } from "react-router-dom";
+import {
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemText,
+  Toolbar,
+} from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
-const Sidebar = () => {
+const Sidebar = ({ drawerWidth }) => {
+  const navigate = useNavigate();
+
   return (
-    <div className="sidebar">
-      <h2>Admin Panel</h2>
-      <Link to="/dashboard/products">Quản lý sản phẩm</Link>
-      <Link to="/dashboard/users">Quản lý users</Link>
-    </div>
+    <Drawer
+      variant="permanent"
+      sx={{
+        width: drawerWidth,
+        flexShrink: 0,
+        [`& .MuiDrawer-paper`]: {
+          width: drawerWidth,
+          boxSizing: "border-box",
+        },
+      }}
+    >
+      <Toolbar /> {/* chừa chỗ cho AppBar */}
+
+      <List>
+        <ListItemButton onClick={() => navigate("/dashboard/products")}>
+          <ListItemText primary="Quản lý sản phẩm" />
+        </ListItemButton>
+
+        <ListItemButton onClick={() => navigate("/dashboard/users")}>
+          <ListItemText primary="Quản lý users" />
+        </ListItemButton>
+      </List>
+    </Drawer>
   );
 };
 
